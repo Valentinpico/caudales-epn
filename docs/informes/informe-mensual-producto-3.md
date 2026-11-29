@@ -75,10 +75,12 @@ Los productos generados durante el presente período incluyen:
 El producto entregado es un sistema de consulta inteligente (el asistente) integrado a la
 plataforma web del proyecto, publicado el 26 de noviembre de 2026 en
 https://100-49-251-85.sslip.io/asistente. Responde preguntas en lenguaje natural sobre la
-documentación, las metodologías, los datos y los resultados del Producto 1: postulación,
-informes, grafo de conocimiento, repositorio y catálogo de estaciones y series. Los resultados
-de suavizamiento, imputación y regionalización funcional se incorporarán al corpus a medida
-que se generen en el Producto 2. El asistente recupera los fragmentos pertinentes del corpus, se los entrega
+documentación, las metodologías, los datos y los resultados de los Productos 1 y 2:
+postulación, informes, grafo de conocimiento, repositorio y catálogo de estaciones y series. El
+corpus ya incluye los insumos y resultados del Producto 2: los dos documentos del equipo sobre
+los datos (informe de preprocesamiento 1985–2015 y descripción de la base de caudales) y el
+documento generado «Resultados de regionalización funcional» (grupos, silueta y pertenencia por
+variable); el índice contiene 9 documentos y 212 fragmentos. El asistente recupera los fragmentos pertinentes del corpus, se los entrega
 al modelo de lenguaje como único contexto y cita en cada afirmación el fragmento de
 procedencia, que la interfaz enlaza a su documento junto con su sección y su similitud con la
 pregunta. Cuando la pregunta no tiene respaldo en la documentación, se abstiene de forma
@@ -95,8 +97,9 @@ proveedor de modelos, con OpenAI como alternativa configurable.
    sección y su porcentaje de similitud.
 3. Abstención explícita en dos capas: por umbral, sin llamar al modelo, y por la marca de no
    respaldo del modelo.
-4. Corpus de 195 fragmentos: postulación del proyecto, informes del Producto 1 y catálogo
-   proyectado desde la base de datos, con indexado idempotente.
+4. Corpus de 9 documentos y 212 fragmentos: postulación del proyecto, informes del Producto 1,
+   catálogo proyectado desde la base de datos e insumos y resultados del Producto 2, con
+   indexado idempotente.
 5. Consulta temporal de archivos propios aislada por sesión, con vencimiento automático y
    borrado a demanda.
 6. Superficie pública protegida: límite por IP, puerta de administración, aislamiento de
@@ -116,6 +119,9 @@ proveedor de modelos, con OpenAI como alternativa configurable.
 | Latencia total | mediana 1,61 s; p95 2,77 s |
 
 *Tabla 1. Resultados de la evaluación del asistente.*
+
+La evaluación es anterior a la incorporación de los insumos y resultados del Producto 2 al
+corpus y no se repitió con el corpus ampliado.
 
 ### Evidencias
 

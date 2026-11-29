@@ -48,10 +48,9 @@ El Producto 1 dejó cargadas y verificadas las series diarias de precipitación,
 caudal, con su control de calidad, el repositorio digital y el grafo de conocimiento. Las series
 se podían consultar estación por estación, pero el proyecto necesita dar un paso más: tratar
 cada serie anual como una **curva** (el enfoque del Análisis de Datos Funcionales), completar
-sus vacíos y agrupar las estaciones de comportamiento hidrometeorológico similar. El Producto 3
-incorporó un sistema de consulta de la documentación y anticipó que los resultados de
-suavizamiento, imputación y regionalización funcional se sumarían a su corpus cuando se
-generaran en el Producto 2.
+sus vacíos y agrupar las estaciones de comportamiento hidrometeorológico similar. El sistema de
+consulta de la documentación del proyecto (Producto 3) comparte la plataforma, y los resultados
+de suavizamiento, imputación y regionalización funcional se incorporan a su corpus.
 
 El Producto 2 entrega esos tres resultados dentro de la plataforma, con su visualización:
 
@@ -267,7 +266,7 @@ interfaz permite elegir cualquier otro. Los grupos se numeran por tamaño decrec
 
 **Mapa.** Para las estaciones meteorológicas, la interfaz dibuja un mapa de Ecuador en SVG
 a partir del contorno de Natural Earth (dominio público), con inserto para Galápagos. Las
-estaciones hidrológicas no se mapean porque aún no tienen coordenadas.
+estaciones hidrológicas no se mapean porque todavía no tienen coordenadas.
 
 ### 3.7 Interfaz
 
@@ -295,8 +294,9 @@ estaciones. La sección 4 las muestra en funcionamiento.
   equipo (se indexan como Markdown de `docs/corpus`), un documento generado a partir de los
   resultados, **«Resultados de regionalización funcional»**: describe el método y, por cada
   variable, el número de grupos, la silueta media y las estaciones de cada grupo. Se genera con
-  el mismo servicio que alimenta la interfaz. Como el corpus cambió, la evaluación del
-  Producto 3 (195 fragmentos) debe repetirse (sección 6).
+  el mismo servicio que alimenta la interfaz. Con estas incorporaciones el índice
+  contiene 9 documentos y 212 fragmentos; la evaluación del Producto 3 se ejecutó sobre 195
+  fragmentos y no se repitió (sección 6).
 
 ### 3.9 Pruebas
 
@@ -321,15 +321,17 @@ coordenadas, la detección de Galápagos y las proporciones de origen del caudal
 
 ### 3.10 Verificación y despliegue
 
-Los resultados de este informe se obtuvieron ejecutando la plataforma **de forma local**
-sobre los datos reales (28 de noviembre de 2026), con los contenedores de Docker Compose de los
-productos anteriores y sin variables de entorno nuevas. Las capturas de la sección 4 provienen
-de esa ejecución.
-
-**Los cambios del Producto 2 se encuentran en la rama `producto-2` del repositorio y se
-verificaron localmente; no se han desplegado en la instancia pública.** Esa instancia
-continúa en la versión del Producto 3. Cuando se publique, el índice del sistema de consulta se
-recalculará solo al arrancar la API, porque cambia la huella del corpus.
+El producto se desarrolló y se verificó primero **de forma local** sobre los datos reales
+(28 de noviembre de 2026), con los contenedores de Docker Compose de los productos anteriores y
+sin variables de entorno nuevas; las capturas de la sección 4 provienen de esa ejecución.
+Después se publicó en la instancia pública (https://100-49-251-85.sslip.io/, página
+`/analisis`) junto con los Productos 1 y 3, con el mecanismo de despliegue existente y sin
+infraestructura nueva. Los cambios están en la rama `producto-2` del repositorio. En la
+instancia pública, las rutas de `/api/functional` entregan los mismos resultados que la
+ejecución local (por ejemplo, regionalización de precipitación con k = 2, silueta 0,565, grupos
+de 51 y 40 estaciones, sobre 91 estaciones con coordenadas), y el repositorio digital lista los
+4 documentos. El índice del sistema de consulta se recalculó al arrancar la API, porque cambió
+la huella del corpus.
 
 ### 3.11 Proceso de desarrollo
 
@@ -515,10 +517,12 @@ grupos se difuminan. En temperatura, k = 4 (0,462) queda cerca de k = 2 y puede 
 partición alternativa a explorar; en caudal, k = 3 (0,443) está también próximo. La interfaz
 permite elegir esos valores de k y muestra la silueta de cada uno.
 
-**Tiempos de respuesta y reproducibilidad.** En la corrida local sobre los datos reales, una
-vez calculado el resultado, todas las rutas de `/api/functional` responden en menos de 0,5 s,
-porque se guardan en memoria; solo la primera consulta de cada variable calcula. El
-agrupamiento usa semilla fija: la misma entrada produce los mismos grupos.
+**Tiempos de respuesta y reproducibilidad.** Sobre los datos reales, una vez calculado el
+resultado, todas las rutas de `/api/functional` responden en menos de 0,5 s, porque se guardan
+en memoria; solo la primera consulta de cada variable calcula. En la instancia pública, la
+primera consulta tardó 0,4 s en la regionalización, 0,4 s en el suavizamiento, 1,0 s en los
+orígenes del caudal y 3,2 s en el resumen de imputación de temperatura. El agrupamiento usa
+semilla fija: la misma entrada produce los mismos grupos.
 
 ## 6. Limitaciones y trabajo futuro
 
@@ -544,11 +548,9 @@ agrupamiento usa semilla fija: la misma entrada produce los mismos grupos.
 - **Estaciones hidrológicas.** La hoja de caudal final cargada contiene 50 estaciones y no las
   69 que menciona el documento del equipo; debe aclararse con el equipo cuál es el conjunto
   correcto.
-- **Evaluación del sistema de consulta.** El corpus incorporó nuevos documentos, de modo que
-  las 32 preguntas de evaluación del Producto 3 deben repetirse, y deben añadirse preguntas
-  sobre los resultados funcionales.
-- **Sin despliegue público.** Los cambios del Producto 2 están verificados de forma local en la
-  rama `producto-2`; falta publicarlos en la instancia pública.
+- **Evaluación del sistema de consulta.** El corpus incorporó nuevos documentos (9 documentos y
+  212 fragmentos), de modo que las 32 preguntas de evaluación del Producto 3, ejecutadas sobre
+  195 fragmentos, deben repetirse, y deben añadirse preguntas sobre los resultados funcionales.
 
 ## 7. Conclusiones
 
@@ -565,8 +567,8 @@ agrupamiento usa semilla fija: la misma entrada produce los mismos grupos.
 - La regionalización separó las estaciones en dos regímenes en las tres variables, con siluetas
   de 0,565, 0,493 y 0,470, y un mapa para las estaciones meteorológicas.
 - Los resultados son preliminares y operativos, y se contrastarán con el análisis oficial del
-  equipo. Quedan pendientes la homogeneización (objetivo específico 2), las bases B-spline, las
-  coordenadas de las estaciones hidrológicas y la publicación en la instancia pública.
+  equipo. Quedan pendientes la homogeneización (objetivo específico 2), las bases B-spline y las
+  coordenadas de las estaciones hidrológicas.
 - La calidad se respalda con 159 pruebas automatizadas en verde (111 del backend y 48 del
   frontend), tipos sin errores y respuestas inferiores a 0,5 s tras el primer cálculo.
 
@@ -649,5 +651,5 @@ curl -o M0029_precipitation_imputado.csv "http://localhost:8081/api/functional/i
 
 - **Código fuente (GitHub, rama producto-2):**
   https://github.com/Valentinpico/caudales-epn/tree/producto-2
-- **Plataforma desplegada (versión de los Productos 1 y 3):** https://100-49-251-85.sslip.io/.
-  Los cambios del Producto 2 se verificaron localmente y no están publicados en esa instancia.
+- **Plataforma desplegada:** https://100-49-251-85.sslip.io/ (análisis funcional en
+  https://100-49-251-85.sslip.io/analisis), publicada junto con los Productos 1 y 3.

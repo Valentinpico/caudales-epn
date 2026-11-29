@@ -53,7 +53,7 @@ Durante el período se desarrollaron las siguientes actividades:
    **resultados de regionalización funcional**.
 9. Pruebas automatizadas (159 en verde: 111 del backend y 48 del frontend), verificación de
    tipos y medición de tiempos sobre los datos reales; elaboración del informe técnico del
-   producto y control de versiones (Git, rama `producto-2`).
+   producto, control de versiones (Git, rama `producto-2`) y publicación en la instancia pública junto con los Productos 1 y 3.
 
 ## 3. PRODUCTOS ALCANZADOS
 
@@ -67,8 +67,10 @@ del Producto 1, ahora con las coordenadas de las estaciones meteorológicas. Los
 calculan con los métodos de la propuesta —datos funcionales, bases de Fourier y agrupamiento
 funcional— como una implementación operativa de la plataforma; son preliminares y se
 contrastarán con los resultados oficiales del equipo de investigación. La homogeneización con
-Climatol y SNHT no forma parte de este producto. Los cambios se encuentran en la rama
-`producto-2` y se verificaron localmente; aún no se han desplegado en la instancia pública.
+Climatol y SNHT no forma parte de este producto. El producto se desarrolló y se verificó
+localmente y se publicó en la instancia pública (https://100-49-251-85.sslip.io/, página
+`/analisis`) junto con los Productos 1 y 3, con el mecanismo de despliegue existente y sin
+infraestructura nueva; los cambios están en la rama `producto-2` del repositorio.
 
 **Resultados alcanzados:**
 
@@ -83,7 +85,7 @@ Climatol y SNHT no forma parte de este producto. Los cambios se encuentran en la
    completado con PDM, GR6J, GR4J y RPA.
 5. Regionalización en dos grupos en las tres variables, con siluetas de 0,565 (precipitación, 91
    estaciones), 0,493 (temperatura, 68) y 0,470 (caudal final, 50).
-6. Respuesta de la API inferior a 0,5 s tras el primer cálculo.
+6. Respuesta de la API inferior a 0,5 s tras el primer cálculo, y producto publicado en la instancia pública.
 
 **Resultados de la regionalización** (número óptimo de grupos por silueta media):
 
@@ -98,8 +100,9 @@ Climatol y SNHT no forma parte de este producto. Los cambios se encuentran en la
 **Pendientes y limitaciones:** coordenadas y áreas de cuenca de las estaciones hidrológicas
 (sin ellas el caudal no se mapea), provincia de las estaciones, resultados oficiales del equipo
 y homogeneización (Climatol y SNHT) para contrastar, bases B-spline (solo se implementaron
-bases de Fourier) y despliegue en la instancia pública. La precipitación diaria imputada tiene
-una destreza moderada y debe usarse con cautela, preferentemente a escala mensual.
+bases de Fourier) y repetición de la evaluación del sistema de consulta sobre el corpus
+ampliado (9 documentos y 212 fragmentos). La precipitación diaria imputada tiene una destreza
+moderada y debe usarse con cautela, preferentemente a escala mensual.
 
 ### Evidencias
 
@@ -138,8 +141,7 @@ El análisis desarrollado a partir del informe permite concluir lo siguiente:
   para las estaciones meteorológicas; el caudal se agrupa pero no se mapea hasta contar con las
   coordenadas de sus estaciones.
 - Los resultados son preliminares y operativos: servirán para contrastarse con el análisis
-  oficial del equipo de investigación, y el producto queda pendiente de su despliegue en la
-  instancia pública.
+  oficial del equipo de investigación, y el producto está publicado en la instancia pública.
 
 En conjunto, este producto incorpora a la plataforma del proyecto una **capa de análisis
 funcional** que permite ver, para cada estación y para la red, el comportamiento anual de las

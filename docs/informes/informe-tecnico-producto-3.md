@@ -43,7 +43,7 @@ de **generación aumentada por recuperación** (*Retrieval-Augmented Generation*
 sistema cubre cuatro ámbitos del proyecto: la **documentación** (informes, postulación y
 repositorio digital), las **metodologías** (los métodos del grafo de conocimiento y los
 descritos en la postulación), los **datos** (el catálogo de estaciones y series) y los
-**resultados** (los del Producto 1 y la evaluación del propio sistema).
+**resultados** (los de los Productos 1 y 2 y la evaluación del propio sistema).
 
 El Producto 1 dejó la información del proyecto organizada pero repartida en varios lugares:
 la postulación describe los objetivos, la metodología, el cronograma y el presupuesto; los
@@ -222,6 +222,9 @@ y el informe mensual del Producto 3 llevan la misma marca.
 
 En la corrida de evaluación el índice contenía **195 fragmentos** de seis documentos: la
 postulación, los informes técnico y mensual del Producto 1 y los tres documentos del catálogo.
+Con la incorporación de los insumos y resultados del Producto 2 (dos documentos del equipo sobre
+los datos y el documento generado «Resultados de regionalización funcional»), el índice actual
+contiene **9 documentos y 212 fragmentos**.
 
 ### 3.3 Fragmentación y representación vectorial
 
@@ -580,7 +583,9 @@ recibe el usuario —no solo la recuperación—, contra la API real (`POST /api
 
 **Configuración de la corrida final:** proveedor Bedrock (us-east-1), embeddings
 `cohere.embed-multilingual-v3`, generación Claude Haiku 4.5, 195 fragmentos indexados, umbral
-0,35, `TopK = 8` y como máximo 3 fragmentos por sección.
+0,35, `TopK = 8` y como máximo 3 fragmentos por sección. Esta evaluación es anterior a la
+incorporación al corpus de los insumos y resultados del Producto 2 (9 documentos y 212
+fragmentos) y no se repitió con el corpus ampliado.
 
 **Conjunto de preguntas.** `scripts/rag_eval/preguntas.json` contiene **32 preguntas** en
 español, redactadas como las haría un integrante del equipo o un evaluador:
@@ -646,11 +651,15 @@ conviene validarlos con preguntas nuevas.
 
 ## 6. Limitaciones y trabajo futuro
 
-- **Resultados de los Productos 2 en adelante.** El ámbito de «resultados» cubre hoy los del
-  Producto 1 y la evaluación del sistema. Los resultados de suavizamiento, imputación y
-  regionalización funcional se incorporarán al corpus a medida que se generen en el Producto 2;
-  el mecanismo de proyección del catálogo (`CatalogProjection`) y la lectura de las carpetas
-  `docs/informes` y `docs/corpus` ya permiten añadirlos sin cambios en la canalización.
+- **Resultados del Producto 2 incorporados; evaluación no repetida.** El ámbito de «resultados»
+  cubre los del Producto 1, los de suavizamiento, imputación y regionalización funcional del
+  Producto 2 y la evaluación del sistema. El corpus ya incluye los dos documentos del equipo
+  sobre los datos (informe de preprocesamiento 1985–2015 y descripción de la base de caudales)
+  y el documento generado «Resultados de regionalización funcional» (grupos, silueta y
+  pertenencia de las estaciones por variable), y el índice contiene 9 documentos y 212
+  fragmentos. La evaluación de la sección 5 se ejecutó sobre 195 fragmentos, es anterior a
+  estas incorporaciones y no se repitió; conviene repetirla y añadir preguntas sobre los
+  resultados funcionales.
 - **Abstención dependiente del modelo.** Seis de las ocho abstenciones de la evaluación las
   decidió el modelo con la marca convenida. Si se cambia el modelo de generación —incluido el
   paso a OpenAI— debe repetirse la evaluación: un modelo que no respete la marca declinaría en
@@ -680,9 +689,9 @@ conviene validarlos con preguntas nuevas.
 ## 7. Conclusiones
 
 - Se incorporó a la plataforma del proyecto un sistema de consulta inteligente que responde en
-  lenguaje natural sobre la documentación, las metodologías, los datos y los resultados del
-  Producto 1 (postulación, informes, grafo de conocimiento, repositorio y catálogo de
-  estaciones y series), **citando el fragmento
+  lenguaje natural sobre la documentación, las metodologías, los datos y los resultados de los
+  Productos 1 y 2 (postulación, informes, grafo de conocimiento, repositorio, catálogo de
+  estaciones y series, y resultados de regionalización funcional), **citando el fragmento
   de procedencia** de cada afirmación y sin infraestructura adicional: la base vectorial es la
   misma instancia de PostgreSQL, ahora con `pgvector`.
 - El anclaje documental se sostiene en mecanismos independientes y verificables: un umbral que
