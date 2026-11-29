@@ -12,7 +12,7 @@
 | **NOMBRE DE PROYECTO** | Metodología para la regionalización de caudales en Ecuador basada en el Análisis de Datos Funcionales y la homogeneización de variables hidrometeorológicas |
 | **NOMBRE DEL PROFESIONAL** | Kenig Valentín Pico Ponce |
 | **PERÍODO** | 01 al 31 de diciembre de 2026 |
-| **FECHA DE PRESENTACIÓN** | 31 de diciembre de 2026 |
+| **FECHA DE PRESENTACIÓN** | 30 de noviembre de 2026 |
 
 ---
 
