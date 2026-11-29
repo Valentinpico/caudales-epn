@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 using CaudalesPlatform.Api.Api;
 using System.Threading.RateLimiting;
 using CaudalesPlatform.Api.Application;
+using CaudalesPlatform.Api.Application.Functional;
 using CaudalesPlatform.Api.Application.Rag;
 using CaudalesPlatform.Api.Infrastructure;
 using CaudalesPlatform.Api.Infrastructure.Rag;
@@ -22,7 +23,9 @@ builder.Services.ConfigureHttpJsonOptions(o =>
     o.SerializerOptions.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.CamelCase)));
 
 builder.Services.AddDbContext<AppDbContext>(opt => opt.UseNpgsql(cfg.GetConnectionString("Postgres")));
+builder.Services.AddMemoryCache();
 builder.Services.AddScoped<SeriesService>();
+builder.Services.AddScoped<FunctionalService>();
 builder.Services.AddScoped<KnowledgeGraphService>();
 builder.Services.AddScoped<RepositoryService>();
 builder.Services.AddExceptionHandler<AppExceptionHandler>();

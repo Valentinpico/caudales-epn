@@ -108,6 +108,79 @@ export interface Neighborhood {
   edges: GraphEdge[];
 }
 
+export type FunctionalVariable = "precipitation" | "temperature" | "dischargeFinal";
+
+export interface FourierCoefficient {
+  k: number;
+  a: number;
+  b: number;
+  amplitude: number;
+  phaseDay: number | null;
+}
+
+export interface Smoothing {
+  code: string;
+  name: string;
+  variable: FunctionalVariable;
+  harmonics: number;
+  observations: number;
+  mean: number;
+  r2: number;
+  rmse: number;
+  coefficients: FourierCoefficient[];
+  climatology: { day: number; mean: number | null; count: number }[];
+  curve: number[];
+  gcv: { harmonics: number; gcv: number }[];
+}
+
+export interface ImputationDetail {
+  code: string;
+  name: string;
+  variable: "precipitation" | "temperature";
+  totalDays: number;
+  observed: number;
+  imputedNeighbors: number;
+  imputedClimatology: number;
+  neighbors: { code: string; name: string; distanceKm: number }[];
+  validation: { n: number; rmse: number; mae: number; bias: number; correlation: number } | null;
+  monthly: { date: string; value: number; observedDays: number; imputedDays: number }[];
+}
+
+export interface ImputationRow {
+  code: string;
+  name: string;
+  observedPct: number;
+  imputedNeighbors: number;
+  imputedClimatology: number;
+  rmse: number | null;
+  mae: number | null;
+  correlation: number | null;
+}
+
+export interface DischargeOrigins {
+  code: string;
+  total: number;
+  origins: Record<string, number>;
+}
+
+export interface Regionalization {
+  variable: FunctionalVariable;
+  harmonics: number;
+  clusters: number;
+  silhouette: number;
+  silhouetteByK: { k: number; silhouette: number }[];
+  groups: { id: number; size: number; centroid: number[] }[];
+  stations: {
+    code: string;
+    name: string;
+    cluster: number;
+    latitude: number | null;
+    longitude: number | null;
+    altitude: number | null;
+    silhouette: number;
+  }[];
+}
+
 let adminPassword: string | null = null;
 export const setAdminPassword = (p: string | null) => (adminPassword = p);
 
@@ -148,6 +221,16 @@ export const api = {
   fileUrl: (path: string) => `${API_URL}/files/${path}`,
   graph: () => request<{ nodes: GraphNode[]; edges: GraphEdge[] }>("/api/graph"),
   neighborhood: (id: string) => request<Neighborhood>(`/api/graph/nodes/${encodeURIComponent(id)}`),
+  smoothing: (code: string, variable: FunctionalVariable, harmonics: number) =>
+    request<Smoothing>(`/api/functional/smoothing/${code}${qs({ variable, harmonics: String(harmonics) })}`),
+  imputation: (code: string, variable: string) =>
+    request<ImputationDetail>(`/api/functional/imputation/${code}${qs({ variable })}`),
+  imputationExportUrl: (code: string, variable: string) =>
+    `${API_URL}/api/functional/imputation/${code}/export${qs({ variable })}`,
+  imputationSummary: (variable: string) => request<ImputationRow[]>(`/api/functional/imputation${qs({ variable })}`),
+  dischargeOrigins: () => request<DischargeOrigins[]>("/api/functional/discharge-origins"),
+  regionalization: (variable: FunctionalVariable, clusters?: number) =>
+    request<Regionalization>(`/api/functional/regionalization${qs({ variable, clusters: clusters?.toString() })}`),
   verifyAdmin: async (password: string) => {
     const res = await fetch(`${API_URL}/api/admin/verify`, {
       method: "POST",

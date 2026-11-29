@@ -48,6 +48,9 @@ public static class ProjectKnowledge
         new("method:mbb", "Method", "Moving Block Bootstrap (MBB)", "Remuestreo por bloques para umbrales de detección."),
         new("method:sb", "Method", "Stationary Bootstrap (SB)", "Remuestreo con bloques de longitud aleatoria."),
 
+        new("dataset:processed-1985-2015", "Dataset", "Base meteorológica procesada (1985–2015)",
+            "Series diarias de precipitación y temperatura preprocesadas para el periodo común 1985–2015."),
+
         new("variable:precipitation", "Variable", "Precipitación", "Precipitación diaria (mm)."),
         new("variable:temperature", "Variable", "Temperatura", "Temperatura diaria (°C)."),
         new("variable:discharge", "Variable", "Caudal", "Caudal diario (m³/s) de las estaciones hidrológicas del INAMHI."),
@@ -104,6 +107,9 @@ public static class ProjectKnowledge
         new("activity:A3.1", "method:fda", "APLICA_METODO"),
         new("activity:A3.2", "method:clustering", "APLICA_METODO"),
         new("method:climatol", "method:snht", "USA"),
+        new("dataset:processed-1985-2015", "variable:precipitation", "MIDE"),
+        new("dataset:processed-1985-2015", "variable:temperature", "MIDE"),
+        new("dataset:processed-1985-2015", "activity:A1.2", "INSUMO_DE"),
         new("activity:A2.1", "variable:discharge", "ANALIZA"),
         new("activity:A3.1", "variable:discharge", "ANALIZA"),
 

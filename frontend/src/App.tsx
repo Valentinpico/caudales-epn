@@ -11,10 +11,13 @@ import { Loading } from "./shared/Status";
 
 const AssistantPage = lazy(() => import("./features/assistant/AssistantPage").then((m) => ({ default: m.AssistantPage })));
 
+const FunctionalPage = lazy(() => import("./features/functional/FunctionalPage").then((m) => ({ default: m.FunctionalPage })));
+
 const NAV = [
   { to: "/", label: "Inicio" },
   { to: "/estaciones", label: "Estaciones" },
   { to: "/calidad", label: "Calidad de datos" },
+  { to: "/analisis", label: "Análisis funcional" },
   { to: "/repositorio", label: "Repositorio" },
   { to: "/grafo", label: "Grafo de conocimiento" },
   { to: "/asistente", label: "Asistente" },
@@ -109,6 +112,14 @@ function Shell() {
           <Route path="/estaciones" element={<StationsPage />} />
           <Route path="/estaciones/:code" element={<StationsPage />} />
           <Route path="/calidad" element={<QualityPage />} />
+          <Route
+            path="/analisis/:tab?"
+            element={
+              <Suspense fallback={<Loading what="el análisis funcional" />}>
+                <FunctionalPage />
+              </Suspense>
+            }
+          />
           <Route path="/repositorio" element={<RepositoryPage />} />
           <Route path="/grafo" element={<GraphPage />} />
           <Route

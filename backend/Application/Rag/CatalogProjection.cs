@@ -1,7 +1,9 @@
 using System.Globalization;
 using System.Text;
+using CaudalesPlatform.Api.Application.Functional;
 using CaudalesPlatform.Api.Domain.Entities;
 using CaudalesPlatform.Api.Infrastructure;
+using CaudalesPlatform.Api.Shared;
 using Microsoft.EntityFrameworkCore;
 
 namespace CaudalesPlatform.Api.Application.Rag;
@@ -53,13 +55,43 @@ public static class CatalogProjection
         [Variable.DischargeFinal] = "Caudal final rellenado (m³/s)",
     };
 
-    public static async Task<List<CorpusDoc>> BuildAsync(AppDbContext db, SeriesService series)
+    public static async Task<List<CorpusDoc>> BuildAsync(AppDbContext db, SeriesService series, FunctionalService? functional = null)
     {
         var nodes = await db.GraphNodes.AsNoTracking().ToListAsync();
         var edges = await db.GraphEdges.AsNoTracking().ToListAsync();
         var documents = await db.Documents.AsNoTracking().OrderBy(d => d.Title).ToListAsync();
         var stations = await series.GetStationsAsync(null);
-        return [Graph(nodes, edges), Repository(documents), Stations(stations)];
+        List<CorpusDoc> docs = [Graph(nodes, edges), Repository(documents), Stations(stations)];
+        if (functional is not null) docs.Add(await FunctionalResultsAsync(functional));
+        return docs;
+    }
+
+    public static async Task<CorpusDoc> FunctionalResultsAsync(FunctionalService functional)
+    {
+        var sb = new StringBuilder("# Resultados de regionalización funcional\n\n");
+        sb.Append("## Método\n\nLas series diarias de 1985 a 2015 se resumen en un perfil anual (media por día del año) " +
+                  "que se suaviza con una base de Fourier de tres armónicos. Los vacíos de cada estación se imputan " +
+                  "con la curva de Fourier propia ajustada por las estaciones vecinas más cercanas (razón normal funcional) " +
+                  "y, sin vecinos con dato, con la propia curva. La regionalización agrupa las curvas normalizadas con k-medias " +
+                  "y elige el número de grupos con la mayor silueta media.\n\n");
+        foreach (var v in new[] { Variable.Precipitation, Variable.Temperature, Variable.DischargeFinal })
+        {
+            sb.Append($"## Regionalización de {VariableNames[v]}\n\n");
+            try
+            {
+                var r = await functional.GetRegionalizationAsync(v, null);
+                sb.Append($"Se obtuvieron {r.Clusters} grupos con silueta media {r.Silhouette.ToString("0.00", Es)}.\n\n");
+                foreach (var g in r.Groups)
+                    sb.Append($"- Grupo {g.Id} ({g.Size} estaciones): " +
+                              $"{string.Join(", ", r.Stations.Where(s => s.Cluster == g.Id).Select(s => s.Code))}.\n");
+                sb.Append('\n');
+            }
+            catch (NotFoundError)
+            {
+                sb.Append("No hay estaciones con registros suficientes para regionalizar esta variable.\n\n");
+            }
+        }
+        return new CorpusDoc("catalogo-regionalizacion", "Resultados de regionalización funcional", "/analisis/regionalizacion", sb.ToString());
     }
 
     public static CorpusDoc Graph(List<GraphNode> nodes, List<GraphEdge> edges)

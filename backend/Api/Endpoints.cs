@@ -1,5 +1,6 @@
 using System.Text.Json;
 using CaudalesPlatform.Api.Application;
+using CaudalesPlatform.Api.Application.Functional;
 using CaudalesPlatform.Api.Domain.Entities;
 using CaudalesPlatform.Api.Shared;
 
@@ -30,6 +31,20 @@ public static class Endpoints
         g.MapGet("/quality/summary", (SeriesService s) => s.GetIssueSummaryAsync());
         g.MapGet("/quality/issues", (string? station, string? variable, string? kind, SeriesService s) =>
             s.GetIssuesAsync(station, ParseOptional(variable), kind));
+
+        // Functional analysis: Fourier smoothing, imputation and regionalization (period 1985-2015)
+        var f = g.MapGroup("/functional");
+        f.MapGet("/smoothing/{code}", (string code, string variable, int? harmonics, FunctionalService s) =>
+            s.GetSmoothingAsync(code, Parse(variable), harmonics ?? 3));
+        f.MapGet("/imputation", (string variable, FunctionalService s) => s.GetImputationSummaryAsync(Parse(variable)));
+        f.MapGet("/imputation/{code}", (string code, string variable, FunctionalService s) =>
+            s.GetImputationAsync(code, Parse(variable)));
+        f.MapGet("/imputation/{code}/export", async (string code, string variable, FunctionalService s) =>
+            Results.File(System.Text.Encoding.UTF8.GetBytes(await s.ExportImputationCsvAsync(code, Parse(variable))),
+                "text/csv", $"{code}_{variable}_imputado.csv"));
+        f.MapGet("/discharge-origins", (FunctionalService s) => s.GetDischargeOriginsAsync());
+        f.MapGet("/regionalization", (string variable, int? clusters, FunctionalService s) =>
+            s.GetRegionalizationAsync(Parse(variable), clusters));
 
         // Digital repository
         g.MapGet("/documents", (string? category, string? objective, string? search, RepositoryService r) =>

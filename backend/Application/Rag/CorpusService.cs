@@ -1,3 +1,4 @@
+using CaudalesPlatform.Api.Application.Functional;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -38,7 +39,7 @@ public partial class CorpusService(
         {
             var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
             var series = scope.ServiceProvider.GetRequiredService<SeriesService>();
-            docs = [.. ReadMarkdown(ResolveRoots()), .. await CatalogProjection.BuildAsync(db, series)];
+            docs = [.. ReadMarkdown(ResolveRoots()), .. await CatalogProjection.BuildAsync(db, series, scope.ServiceProvider.GetService<FunctionalService>())];
         }
         return await IndexDocsAsync(docs, force, ct);
     }

@@ -25,7 +25,7 @@ public static class DataSeeder
             await LoadSeriesAsync(db, rawDir, log);
         await LoadDischargeAsync(db, Path.Combine(rawDir, DischargeWorkbook.FileName), log);
         await ApplyStationMetadataAsync(db, Path.Combine(dataRoot, "estaciones.csv"), log);
-        if (!await db.Documents.AnyAsync()) await SeedDocumentsAsync(db);
+        await SeedDocumentsAsync(db);
     }
 
     private static async Task LoadSeriesAsync(AppDbContext db, string rawDir, ILogger log)
@@ -123,17 +123,19 @@ public static class DataSeeder
             var station = await db.Stations.FindAsync(c[0].Trim());
             if (station is null) continue;
             (station.Latitude, station.Longitude, station.Altitude, station.Province) =
-                (Num(c[1]), Num(c[2]), Num(c[3]), c[4].Trim());
+                (Num(c[1]), Num(c[2]), Num(c[3]), string.IsNullOrWhiteSpace(c[4]) ? null : c[4].Trim());
             updated++;
         }
         await db.SaveChangesAsync();
         log.LogInformation("Station metadata applied to {Count} stations", updated);
     }
 
+    // Seed documents are inserted by FilePath, so new ones also reach databases that already have data.
     private static async Task SeedDocumentsAsync(AppDbContext db)
     {
-        db.Documents.AddRange(
-            new Document
+        Document[] seed =
+        [
+            new()
             {
                 Title = "Postulación del proyecto de investigación",
                 Category = "propuesta",
@@ -141,14 +143,33 @@ public static class DataSeeder
                 Authors = "A. Uquillas, M. Flores, X. Zapata, R. Mollineda, S. Torres",
                 FilePath = "documentos/propuesta/postulacion-proyecto-caudales.pdf",
             },
-            new Document
+            new()
             {
                 Title = "Base de datos INAMHI — descripción de archivos crudos",
                 Category = "datos",
                 Objective = "OE1",
                 Description = "Estructura de los archivos de precipitación y temperatura extraídos de la data nacional del INAMHI.",
                 FilePath = "documentos/datos/README-base-datos-inamhi.md",
-            });
+            },
+            new()
+            {
+                Title = "Informe de preprocesamiento de datos meteorológicos (1985–2015)",
+                Category = "datos",
+                Objective = "OE1",
+                Description = "Selección de estaciones, control de calidad y construcción de las series diarias de precipitación y temperatura del periodo común 1985–2015.",
+                FilePath = "documentos/datos/informe-preprocesamiento-meteorologico-1985-2015.md",
+            },
+            new()
+            {
+                Title = "Base de datos de caudales diarios (1985–2015)",
+                Category = "datos",
+                Objective = "OE3",
+                Description = "Descripción de las series de caudal diario por etapa de procesamiento y de las banderas de origen del caudal final.",
+                FilePath = "documentos/datos/README-base-datos-caudales-1985-2015.md",
+            },
+        ];
+        var known = (await db.Documents.Select(d => d.FilePath).ToListAsync()).ToHashSet();
+        db.Documents.AddRange(seed.Where(d => !known.Contains(d.FilePath)));
         await db.SaveChangesAsync();
     }
 }
