@@ -9,11 +9,27 @@ Es un resultado preliminar para discusión: los quiebres no están contrastados 
 | Herramienta | Escala diaria | Relleno | Automatizable | Decisión |
 |---|---|---|---|---|
 | Climatol 4.1.0 (R) | Sí: detecta en mensual y ajusta el diario | Sí, todas las series quedan completas | Sí, por guion | **Usada** |
-| MASH v3.03 / v4.01 | Sí, también a partir de los resultados mensuales | Sí | Programa cerrado, se descarga con formulario del servicio meteorológico de Hungría; no se pudo probar | Alternativa para contrastar |
-| HOMER | No: solo mensual y anual | No | No, es interactivo | Descartada para el diario |
-| ACMANT (no estaba en la lista) | Sí | Sí | Sí | Candidata a segunda opinión: es la mejor ubicada en las comparaciones publicadas (MULTITEST) |
+| MASH v3.03 / v4.01 | Sí, también a partir de los resultados mensuales | Sí | Programa cerrado, manejado con archivos por lotes de Windows; se descarga con un formulario del servicio meteorológico de Hungría | No probada |
+| HOMER 2.6 (R, GPL) | No: solo mensual y anual | No | No: el operador marca los quiebres con el ratón sobre los gráficos | Descartada para el diario |
+| ACMANT 4.4 (no estaba en la lista) | Sí | Sí, opcional | Sí, pero son ejecutables de Windows de 32 bits | Entrada preparada, corrida pendiente |
 
 Climatol es además el método previsto en la postulación y el usado en la base de caudales.
+
+Estado de las otras herramientas:
+
+- **ACMANT 4.4** es la versión gratuita (las 5.3 y 6.0 son de pago; el autor anuncia que todas
+  serán gratuitas desde enero de 2028). Es la mejor ubicada en las comparaciones publicadas
+  (MULTITEST). Exige series de al menos 10 años y tres vecinas con correlación de 0,4 o más:
+  12 estaciones de precipitación y 4 de temperatura no llegan a 10 años de extensión y quedarían
+  fuera. `acmant_preparar.py` genera los archivos de entrada; falta ejecutarlo en un equipo con
+  Windows (carpeta `Input` de ACMANT, respuestas `RR`, `d`, `ECUAD`, 104, 1985, 31, 0, `Y` para
+  precipitación y `TT`, `d`, `ECUAD`, 73, 1985, 31, `I`, `Y` para temperatura).
+- **HOMER 2.6** se revisó en su código: abre ventanas gráficas y pide marcar los quiebres con
+  el ratón y contestar menús, así que requiere un operador entrenado y no se puede repetir por
+  guion. Depende además de un paquete de R de 2011 (`cghseg` 0.0.1). Solo serviría para
+  contrastar los quiebres mensuales.
+- **MASH** no se descargó: el formulario pide un correo electrónico y el programa corre solo
+  en Windows.
 
 ## 2. Datos y procedimiento
 
