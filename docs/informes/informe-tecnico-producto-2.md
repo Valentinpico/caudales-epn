@@ -14,7 +14,6 @@
 | **Codirector del proyecto** | Miguel Alfonso Flores Sánchez |
 | **Servidor Público 3** | Kenig Valentín Pico Ponce |
 | **Unidad** | Escuela Politécnica Nacional, Departamento de Matemática |
-| **Período** | 01 al 30 de noviembre de 2026 |
 | **Fecha de entrega** | 30 de noviembre de 2026 |
 
 ---
